@@ -1,0 +1,16 @@
+{
+  "name": "Orbit Pop",
+  "short_name": "Orbit Pop",
+  "description": "A vertical colony-defense shooter. Pop Glorbs, gather stardust, hold the orbit.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#071018",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

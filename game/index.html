@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Orbit Pop" />
+    <meta name="theme-color" content="#071018" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Orbit Pop</title>
+    <link rel="canonical" href="https://ront3t.github.io/threadfold-site/game/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="safe-probe" aria-hidden="true"></div>
+    <canvas id="view"></canvas>
+    <div id="frame">
+      <header id="hud" hidden>
+        <div class="hud-row">
+          <div class="hud-score">
+            <span class="label">Score</span>
+            <strong id="hud-score">0</strong>
+            <div id="hud-lives" class="lives"></div>
+          </div>
+          <div class="hud-mid">
+            <div id="hud-stage">Colony Rim</div>
+            <div id="hud-combo"></div>
+          </div>
+        </div>
+        <div class="weapon-row">
+          <span id="hud-weapon">Pulse Lance</span>
+          <span id="hud-pips" class="pips"></span>
+        </div>
+        <div class="heat" id="heat"><div id="heat-fill"></div></div>
+        <div id="boss-wrap" hidden>
+          <div id="boss-name" class="boss-name"></div>
+          <div class="boss-bar"><div id="boss-fill"></div></div>
+        </div>
+        <div id="toast"></div>
+      </header>
+
+      <button id="btn-pause" type="button" hidden>Pause</button>
+      <button id="btn-bomb" type="button" hidden>
+        <span>Bomb</span>
+        <strong id="bomb-count">2</strong>
+      </button>
+      <div id="meter" hidden>Stardust 0/20</div>
+      <button id="btn-mute" type="button" aria-pressed="false">Sound</button>
+
+      <section id="screen-title" class="panel-wrap">
+        <div class="card">
+          <p class="eyebrow">Colony defense</p>
+          <h1 class="logo">Orbit Pop</h1>
+          <p class="lede">Pilot a skiff. Pop the Glorbs. Keep the colony lit.</p>
+          <p class="record">Best <strong id="title-best">0</strong></p>
+          <div class="actions">
+            <button id="btn-launch" type="button" class="primary">Launch</button>
+            <button id="btn-continue" type="button" class="ghost" hidden>Continue</button>
+            <button id="btn-help" type="button" class="ghost">How to play</button>
+            <button id="btn-stages" type="button" class="ghost">Stages</button>
+          </div>
+          <p class="desktop-keys">Desktop: drag or WASD, hold Space to fire, B bomb, P pause.</p>
+        </div>
+      </section>
+
+      <section id="screen-help" class="panel-wrap" hidden>
+        <div class="card scroll">
+          <h2>How to play</h2>
+          <ul>
+            <li>Drag anywhere. The skiff sits above your finger so you can see it.</li>
+            <li>Hold to fire. The heat bar climbs; if it fills, the gun vents and locks briefly.</li>
+            <li>Colored gifts change weapons. The same color powers that weapon up, to level 5.</li>
+            <li>Pulse Lance is a tight stream. Arc Bloom curves wide. Nova Needle pierces a line.</li>
+            <li>Stardust crystals add score. Every 20 crystals charges a bomb.</li>
+            <li>The bomb button clears goo and Glorbs, and bites a chunk from a guardian.</li>
+            <li>Shield gifts soak two hits. A red gift is an extra ship.</li>
+            <li>Chain pops to raise the score multiplier. Six stages, each with a guardian.</li>
+          </ul>
+          <button id="btn-help-back" type="button" class="primary">Back</button>
+        </div>
+      </section>
+
+      <section id="screen-stages" class="panel-wrap" hidden>
+        <div class="card scroll">
+          <h2>Stages</h2>
+          <div id="stage-grid" class="stage-grid"></div>
+          <button id="btn-stages-back" type="button" class="ghost">Back</button>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="panel-wrap" hidden>
+        <div class="card">
+          <h2>Paused</h2>
+          <p class="lede">The colony holds while you do.</p>
+          <div class="actions">
+            <button id="btn-resume" type="button" class="primary">Resume</button>
+            <button id="btn-retry" type="button" class="ghost">Retry stage</button>
+            <button id="btn-quit" type="button" class="ghost">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-clear" class="panel-wrap" hidden>
+        <div class="card">
+          <p class="eyebrow" id="clear-kicker">Stage clear</p>
+          <h2 id="clear-title">Colony Rim</h2>
+          <ul class="stats">
+            <li><span>Stage score</span><strong id="clear-stage">0</strong></li>
+            <li><span>Run score</span><strong id="clear-score">0</strong></li>
+            <li><span>Stardust</span><strong id="clear-crystals">0</strong></li>
+            <li><span>Best chain</span><strong id="clear-combo">0</strong></li>
+            <li><span>Ships left</span><strong id="clear-lives">0</strong></li>
+          </ul>
+          <button id="btn-next" type="button" class="primary">Next stage</button>
+        </div>
+      </section>
+
+      <section id="screen-over" class="panel-wrap" hidden>
+        <div class="card">
+          <p class="eyebrow">Colony breached</p>
+          <h2>Game over</h2>
+          <p class="record">Score <strong id="over-score">0</strong></p>
+          <p class="record" id="over-best-line">Best <strong id="over-best">0</strong></p>
+          <p id="over-new" class="new-record" hidden>New record</p>
+          <div class="actions">
+            <button id="btn-over-retry" type="button" class="primary">Retry stage</button>
+            <button id="btn-over-stages" type="button" class="ghost">Stages</button>
+            <button id="btn-over-title" type="button" class="ghost">Title</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-win" class="panel-wrap" hidden>
+        <div class="card">
+          <p class="eyebrow">The colony holds</p>
+          <h2>Orbit secure</h2>
+          <p class="lede">The Glorbs drift back into the dark. The windows stay lit.</p>
+          <ul class="stats">
+            <li><span>Score</span><strong id="win-score">0</strong></li>
+            <li><span>Stardust</span><strong id="win-crystals">0</strong></li>
+            <li><span>Best chain</span><strong id="win-combo">0</strong></li>
+          </ul>
+          <button id="btn-win-title" type="button" class="primary">Title</button>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

@@ -27,6 +27,7 @@ jobs:
           mkdir -p _site/privacy
           cp index.html styles.css _site/
           cp privacy/index.html _site/privacy/index.html
+          cp -a game _site/game
           printf '\n' > _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
